@@ -1,0 +1,31 @@
+import numpy as np
+import pandas as pd
+
+data = pd.read_excel('Pratice.xlsx')
+
+X = data['X'].values
+Y = data['Y'].values
+
+X_mean = np.mean(X)
+Y_mean = np.mean(Y)
+
+X_diff = X - X_mean
+Y_diff = Y - Y_mean
+
+XY_diff = X_diff * Y_diff
+X_diff_square = X_diff ** 2
+
+data['X diff'] = X_diff
+data['Y diff'] = Y_diff
+data['Xdiff * Ydiff'] = XY_diff
+data['Xdiff ** 2'] = X_diff_square
+
+numerator = np.sum(XY_diff)
+denominator = np.sum(X_diff_square)
+
+slope = numerator / denominator
+
+intercept = Y_mean - (slope * X_mean)
+
+X_value = 21
+Y_prediction = intercept + (slope * X_value)
